@@ -1,0 +1,1 @@
+# direksiyonegitmeniilknur.github.io
