@@ -10,5 +10,5 @@ document.querySelector('form').onsubmit = event => {
     }
   }
   const message = 'Merhaba, ben İlknur Hoca referansıyla kayıt olmak istiyorum.\nAdım: '+names[0]+'\nSoyadım: '+names[1]
-  location.href = 'https://wa.me/905315600220?text='+encodeURIComponent(message)
+  location.href = 'https://wa.me/905011001915?text='+encodeURIComponent(message)
 }
