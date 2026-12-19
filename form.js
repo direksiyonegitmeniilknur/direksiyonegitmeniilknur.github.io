@@ -10,5 +10,16 @@ document.querySelector('form').onsubmit = event => {
     }
   }
   const message = 'Merhaba, ben İlknur Hoca referansıyla kayıt olmak istiyorum.\nAdım: '+names[0]+'\nSoyadım: '+names[1]
-  location.href = 'https://wa.me/905011001915?text='+encodeURIComponent(message)
+  const button = event.target.querySelector('button')
+  if (button.disabled) return
+  button.disabled = true
+  setTimeout(() => {button.disabled = false}, 5000)
+  const endpoint='https://ilknur-form-bildirim.direksiyonegitmeniilknur.workers.dev/kayit'
+  const notification = fetch(endpoint,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}).then(status=>status.ok && fetch(endpoint, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({ad:names[0],soyad:names[1]}),
+    keepalive:true, credentials:'omit', referrerPolicy:'no-referrer'
+  })).catch(()=>{})
+  const whatsapp = 'https://wa.me/905011001915?text='+encodeURIComponent(message)
+  Promise.race([notification,new Promise(resolve=>setTimeout(resolve,1800))]).then(()=>{location.href=whatsapp})
 }
